@@ -12,7 +12,7 @@ namespace Day1
         static void Main()
         {
             List<int> list = new List<int>();
-            StreamReader sr = new StreamReader("PuzzleInput.txt");
+            StreamReader sr = new StreamReader(@"..\..\PuzzleInput.txt");
             int[] triedNums = new int[1000];
             int[] top3 = new int[3];
             int[] bot3 = new int[3];
