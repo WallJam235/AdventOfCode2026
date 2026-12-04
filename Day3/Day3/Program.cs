@@ -13,13 +13,13 @@ namespace Day3
         static void Main()
         {
             Program obj = new Program();
-            char[,] grid = new char[141, 141];
+            char[,] grid = new char[7, 7];
             StreamReader sr = new StreamReader(@"..\..\PuzzleInput.txt");
             int total = 0;
 
-            for (int y = 0; y < 141; y++)
+            for (int y = 0; y < grid.GetLength(0); y++)
             {
-                for (int x = 0; x < 141; x++)
+                for (int x = 0; x < grid.GetLength(0); x++)
                 {
                     grid[y, x] = (char)sr.Read();
                 }
@@ -27,9 +27,9 @@ namespace Day3
                 sr.Read();
             }
             
-            for (int y = 0; y < 141; y++)
+            for (int y = 0; y < grid.GetLength(0); y++)
             {
-                for (int x = 0; x < 141; x++)
+                for (int x = 0; x < grid.GetLength(0); x++)
                 {
                     if (grid[y, x] == '#')
                     {
@@ -43,24 +43,38 @@ namespace Day3
 
         public void SquareCheck(char[,] grid, int y, int x, ref int total)
         {
-            if (x < 141)
+            for (int i = 1; i < (grid.GetLength(0) - Math.Max(x, y)); i++)
             {
-
-                for (int i = 1; i < (x>=y? 141-x : 141-y); i++)
+                for (int j = 0; j < (x>=y? grid.GetLength(0) -x : grid.GetLength(0) -y); j++)
                 {
-                    if (grid[y, x + i] == '#')
+                    if (grid[y + j, x + i] == '#')
                     {
-                        if (SquareCheck(grid, y, x, i) && (SquareCheck(grid, y, x + i, i)))
+                        if (SquareCheck(grid, y, x, i, j) && (SquareCheck(grid, y + j, x + i, i, j)))
+                        {
+                            Console.WriteLine("{0}, {1}, {2}, {3}", y, x, i, j);
                             ++total;
+                        }
                     }
                 }
             }
         }
 
-        bool SquareCheck(char[,] grid, int y, int x, int i)
+        bool SquareCheck(char[,] grid, int y, int x, int i, int j)
         {
-                if (grid[y + i, x] == '#')
+            if (i >= j)
+            {
+                if (y+i > grid.GetLength(0)-1 || x-j < 0)
+                    return false;
+                if (grid[y + i, x - j] == '#')
                     return true;
+            }
+            else
+            {
+                if (x-i < 0 || y+j > grid.GetLength(0)-1)
+                    return false;
+                if (grid[y + j, x - i] == '#')
+                    return true;
+            }
 
             return false;
         }
