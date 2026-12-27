@@ -13,7 +13,7 @@ namespace Day3
         static void Main()
         {
             Program obj = new Program();
-            char[,] grid = new char[7, 7];
+            char[,] grid = new char[141, 141];
             StreamReader sr = new StreamReader(@"..\..\PuzzleInput.txt");
             int total = 0;
 
@@ -45,7 +45,7 @@ namespace Day3
         {
             for (int i = 1; i < (grid.GetLength(0) - Math.Max(x, y)); i++)
             {
-                for (int j = 0; j < (x>=y? grid.GetLength(0) -x : grid.GetLength(0) -y); j++)
+                for (int j = 0; j <= (Math.Min(x,(grid.GetLength(0)-y-i-1))); j++)
                 {
                     if (grid[y + j, x + i] == '#')
                     {
@@ -61,20 +61,20 @@ namespace Day3
 
         bool SquareCheck(char[,] grid, int y, int x, int i, int j)
         {
-            if (i >= j)
-            {
-                if (y+i > grid.GetLength(0)-1 || x-j < 0)
-                    return false;
+            //if (i >= j)
+            //{
+                //if (y+i > grid.GetLength(0)-1 || x-j < 0)
+                //    return false;
                 if (grid[y + i, x - j] == '#')
                     return true;
-            }
-            else
-            {
-                if (x-i < 0 || y+j > grid.GetLength(0)-1)
-                    return false;
-                if (grid[y + j, x - i] == '#')
-                    return true;
-            }
+            //}
+            //else
+            //{
+            //    if (x-i < 0 || y+j >= grid.GetLength(0))
+            //        return false;
+            //    if (grid[y + j, x - i] == '#')
+            //        return true;
+            //}
 
             return false;
         }
