@@ -87,31 +87,31 @@ namespace Day5
 
             Search(Buttons, ref possibleNumbers, ref display);
 
-            foreach (int num in possibleNumbers)
-            {
-                total += num;
-            }
 
-
-            Console.WriteLine(total);
+            Console.WriteLine(possibleNumbers.Sum());
         }
 
         static void Search(Operations[] Buttons, ref HashSet<int> possibleNumbers, ref StringBuilder display)
         {
             string temp = display.ToString();
+            int number = Int32.Parse(display.ToString());
 
-            for (int i = 0; i < 9; i++)
+            if (number < 10000)
             {
-                display.Clear();
-                display.Append(temp);
-
-                Buttons[i](ref display);
-
-                if (Int32.Parse(display.ToString()) < 10000)
+                for (int i = 0; i < 9; i++)
                 {
-                    possibleNumbers.Add(Int32.Parse(display.ToString()));
+                    display.Clear();
+                    display.Append(temp);
 
-                    Search(Buttons, ref possibleNumbers, ref display);
+                    Buttons[i](ref display);
+
+                    number = Int32.Parse(display.ToString());
+
+                    if (number < 10000)
+                    {
+                        if (possibleNumbers.Add(number))
+                            Search(Buttons, ref possibleNumbers, ref display);
+                    }
                 }
             }
         }
