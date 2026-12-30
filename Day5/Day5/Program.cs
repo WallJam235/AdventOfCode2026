@@ -2,7 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using System.Threading;
+
 
 namespace Day5
 {
@@ -16,6 +17,7 @@ namespace Day5
 
         static void Main(string[] args)
         {
+            
             Operations[] Buttons = new Operations[9]
             {
                 Button0, Button1, Button2, Button3, Button4, Button5, Button6, Button7, Button8
@@ -23,65 +25,67 @@ namespace Day5
 
             StringBuilder display = new StringBuilder("0");
             float total = 0f;
-            string temp1 = "";
-            string temp2 = "";
+            //string temp1 = "";
+            //string temp2 = "";
 
             HashSet<int> possibleNumbers = new HashSet<int>();
 
-            //thsi is for 1 button combos
-            for (int i = 0; i < 9; i++)
-            {
-                Reset(ref display);
-                Buttons[i](ref display);
+            ////thsi is for 1 button combos
+            //for (int i = 0; i < 9; i++)
+            //{
+            //    Reset(ref display);
+            //    Buttons[i](ref display);
 
-                possibleNumbers.Add(Int32.Parse(display.ToString()));
-            }
+            //    possibleNumbers.Add(Int32.Parse(display.ToString()));
+            //}
 
-            //this is for 2 button combos
-            for (int i = 0; i < 9; i++)
-            {
-                Reset(ref display);
-                Buttons[i](ref display);
-                temp1 = display.ToString();
+            ////this is for 2 button combos
+            //for (int i = 0; i < 9; i++)
+            //{
+            //    Reset(ref display);
+            //    Buttons[i](ref display);
+            //    temp1 = display.ToString();
 
-                for (int j = 0; j < 9; j++)
-                {
-                    display.Clear();
-                    display.Append(temp1);
+            //    for (int j = 0; j < 9; j++)
+            //    {
+            //        display.Clear();
+            //        display.Append(temp1);
 
-                    Buttons[j](ref display);
+            //        Buttons[j](ref display);
 
-                    possibleNumbers.Add(Int32.Parse(display.ToString()));
-                }
-            }
+            //        possibleNumbers.Add(Int32.Parse(display.ToString()));
+            //    }
+            //}
 
-            //this is for 3 button combos
-            for (int x = 0; x < 9; x++)
-            {
-                Reset(ref display);
-                Buttons[x](ref display);
-                temp1 = display.ToString();
+            ////this is for 3 button combos
+            //for (int x = 0; x < 9; x++)
+            //{
+            //    Reset(ref display);
+            //    Buttons[x](ref display);
+            //    temp1 = display.ToString();
 
-                for (int y = 0; y < 9; y++)
-                {
-                    display.Clear();
-                    display.Append(temp1);
+            //    for (int y = 0; y < 9; y++)
+            //    {
+            //        display.Clear();
+            //        display.Append(temp1);
 
-                    Buttons[y](ref display);
+            //        Buttons[y](ref display);
 
-                    temp2 = display.ToString();
+            //        temp2 = display.ToString();
 
-                    for (int z = 0; z < 9; z++)
-                    {
-                        display.Clear();
-                        display.Append(temp2);
+            //        for (int z = 0; z < 9; z++)
+            //        {
+            //            display.Clear();
+            //            display.Append(temp2);
 
-                        Buttons[z](ref display);
+            //            Buttons[z](ref display);
 
-                        possibleNumbers.Add(Int32.Parse(display.ToString()));
-                    }
-                }
-            }
+            //            possibleNumbers.Add(Int32.Parse(display.ToString()));
+            //        }
+            //    }
+            //}
+
+            Search(Buttons, ref possibleNumbers, ref display);
 
             foreach (int num in possibleNumbers)
             {
@@ -90,6 +94,26 @@ namespace Day5
 
 
             Console.WriteLine(total);
+        }
+
+        static void Search(Operations[] Buttons, ref HashSet<int> possibleNumbers, ref StringBuilder display)
+        {
+            string temp = display.ToString();
+
+            for (int i = 0; i < 9; i++)
+            {
+                display.Clear();
+                display.Append(temp);
+
+                Buttons[i](ref display);
+
+                if (Int32.Parse(display.ToString()) < 10000)
+                {
+                    possibleNumbers.Add(Int32.Parse(display.ToString()));
+
+                    Search(Buttons, ref possibleNumbers, ref display);
+                }
+            }
         }
 
         static void Reset(ref StringBuilder display)
